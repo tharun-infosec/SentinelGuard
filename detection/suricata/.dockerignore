@@ -1,0 +1,6 @@
+
+# Exclude everything by default
+**
+
+# Allow only the required build file
+!Dockerfile

@@ -1,0 +1,77 @@
+
+services:
+  endpoint:
+    image: sentinelguard-endpoint:1.5
+    build:
+      context: ../endpoint
+    container_name: sentinelguard-endpoint
+    hostname: sentinelguard-endpoint
+    restart: "no"
+    networks:
+      - lab
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - type: bind
+        source: ../data/runtime/endpoint/client.keys
+        target: /var/ossec/etc/client.keys
+        read_only: true
+        bind:
+          create_host_path: false
+
+
+  suricata:
+    image: sentinelguard-suricata:1.0
+    build:
+      context: ../detection/suricata
+    container_name: sentinelguard-suricata
+    network_mode: host
+    restart: "no"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_RAW
+    group_add:
+      - "102"
+      - "1000"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    cpus: 1.0
+    volumes:
+      - ../data/generated/suricata.yaml:/etc/suricata/suricata.yaml:ro
+      - ../detection/suricata/rules:/etc/suricata/rules:ro
+      - ../data/suricata:/var/log/suricata:rw
+    command:
+      - "-c"
+      - "/etc/suricata/suricata.yaml"
+      - "--af-packet"
+
+  collector:
+    image: sentinelguard-collector:1.0
+    build:
+      context: ../detection/collector
+    container_name: sentinelguard-collector
+    hostname: sentinelguard-collector
+    restart: "no"
+    networks:
+      - lab
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    volumes:
+      - ../data/suricata:/var/log/suricata:ro
+      - type: bind
+        source: ../data/runtime/collector/client.keys
+        target: /var/ossec/etc/client.keys
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      - suricata
+
+networks:
+  lab:
+    external: true
+    name: sentinelguard-lab

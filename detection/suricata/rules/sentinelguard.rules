@@ -1,0 +1,4 @@
+# SentinelGuard custom network detection rules
+# Authorized isolated lab testing only
+
+alert http any any -> $HOME_NET any (msg:"SentinelGuard HTTP test marker detected"; flow:established,to_server; http.uri; content:"/sg-ids-test"; sid:1000001; rev:1;)

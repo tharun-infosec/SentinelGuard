@@ -1,0 +1,11 @@
+[Unit]
+Description=SentinelGuard Periodic Wazuh Alert Export
+
+[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=sentinelguard-export.service
+
+[Install]
+WantedBy=timers.target

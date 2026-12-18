@@ -1,0 +1,69 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*password*
+*.pem
+*.key
+*.p12
+*.crt
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+data/
+volumes/
+
+# Backups and raw security evidence
+*.tar
+*.tar.gz
+*.pcap
+*.pcapng
+evidence/raw/
+backups/
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.swp
+
+# Wazuh sensitive runtime files
+client.keys
+authd.pass
+internal_users.yml
+*.jks
+*.pfx
+
+# Additional backup files
+*.bak
+*.backup
+*.zip
+*.7z
+*.vdi
+*.vmdk
+
+# Machine-specific Suricata configuration
+/detection/suricata/config/suricata.yaml
+
+# Encrypted backups and recovery archives
+*.gpg
+*.age
+*.enc
+*.tgz
+*.gz
+*.sql.gz
+
+# Private SSH authentication material
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa

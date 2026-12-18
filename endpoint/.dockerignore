@@ -1,0 +1,7 @@
+# Exclude everything by default
+**
+
+# Allow only required build files
+!Dockerfile
+!ossec.conf
+!start.sh

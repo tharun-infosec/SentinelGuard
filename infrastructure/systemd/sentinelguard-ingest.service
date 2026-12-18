@@ -1,0 +1,37 @@
+[Unit]
+Description=SentinelGuard Security Alert Ingestion
+
+[Service]
+Type=oneshot
+User=kali
+Group=kali
+
+WorkingDirectory=/home/kali/SentinelGuard
+
+ExecStart=/home/kali/SentinelGuard/.venv/bin/python -m automation.ingest --db /home/kali/SentinelGuard/data/database/sentinelguard.db
+
+StandardInput=file:/var/lib/sentinelguard/exports/wazuh-current.jsonl
+
+TimeoutStartSec=60s
+UMask=0077
+
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+ReadWritePaths=/home/kali/SentinelGuard/data/database
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sentinelguard-ingest

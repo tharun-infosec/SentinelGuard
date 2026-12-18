@@ -1,0 +1,11 @@
+[Unit]
+Description=SentinelGuard Periodic Historical Alert Recovery
+
+[Timer]
+OnActiveSec=30s
+OnUnitInactiveSec=30min
+AccuracySec=1s
+Unit=sentinelguard-recovery.service
+
+[Install]
+WantedBy=timers.target
